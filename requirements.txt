@@ -1,0 +1,8 @@
+# M4A Transcriber - Dependencies
+# Python 3.10+ recommended
+
+whisperx>=3.1.0
+customtkinter>=5.2.0
+mutagen>=1.47.0
+
+# ffmpeg must be installed separately: brew install ffmpeg
