@@ -1,10 +1,11 @@
 #!/bin/bash
 # Launch script for M4A Transcriber
 
-cd "$(dirname "$0")"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR"
 
 # Add common paths for ffmpeg (Homebrew on Apple Silicon and Intel)
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-source venv/bin/activate
-python app.py
+# Use venv Python directly (no need to activate)
+exec "$SCRIPT_DIR/venv/bin/python" app.py

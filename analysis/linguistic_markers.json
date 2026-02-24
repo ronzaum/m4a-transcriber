@@ -1,0 +1,258 @@
+{
+  "_comment": "Linguistic marker definitions for 8 cognitive dimensions. Each marker is a case-insensitive substring pattern. Weight controls how much a single hit moves the score (normalized per 200 words of transcript).",
+
+  "scoring": {
+    "base_score": 3.0,
+    "min_score": 1.0,
+    "max_score": 5.0,
+    "normalization_words": 200,
+    "sensitivity": 1.5
+  },
+
+  "dimensions": {
+    "attribution_style": {
+      "description": "Who gets credit or blame — self-ownership vs external attribution",
+      "fixed_markers": [
+        {"pattern": "they made me",         "weight": 0.4},
+        {"pattern": "it's not my fault",    "weight": 0.5},
+        {"pattern": "because of them",      "weight": 0.3},
+        {"pattern": "wasn't my decision",   "weight": 0.4},
+        {"pattern": "out of my control",    "weight": 0.3},
+        {"pattern": "they didn't",          "weight": 0.2},
+        {"pattern": "no one helped",        "weight": 0.3},
+        {"pattern": "bad luck",             "weight": 0.3},
+        {"pattern": "wasn't given",         "weight": 0.3},
+        {"pattern": "forced to",            "weight": 0.2},
+        {"pattern": "had no choice",        "weight": 0.3},
+        {"pattern": "their fault",          "weight": 0.4}
+      ],
+      "growth_markers": [
+        {"pattern": "i decided",            "weight": 0.3},
+        {"pattern": "i chose",              "weight": 0.3},
+        {"pattern": "my responsibility",    "weight": 0.4},
+        {"pattern": "i own",                "weight": 0.4},
+        {"pattern": "i caused",             "weight": 0.3},
+        {"pattern": "i contributed to",     "weight": 0.3},
+        {"pattern": "i could have",         "weight": 0.3},
+        {"pattern": "i should have",        "weight": 0.3},
+        {"pattern": "that was on me",       "weight": 0.5},
+        {"pattern": "my approach",          "weight": 0.2},
+        {"pattern": "i take responsibility","weight": 0.5},
+        {"pattern": "i learned",            "weight": 0.2}
+      ]
+    },
+
+    "failure_response_profile": {
+      "description": "How the speaker processes and responds to setbacks and failure",
+      "fixed_markers": [
+        {"pattern": "i failed",             "weight": 0.3},
+        {"pattern": "i gave up",            "weight": 0.5},
+        {"pattern": "it's hopeless",        "weight": 0.6},
+        {"pattern": "there's no point",     "weight": 0.5},
+        {"pattern": "can't recover",        "weight": 0.5},
+        {"pattern": "i quit",               "weight": 0.5},
+        {"pattern": "i messed up",          "weight": 0.2},
+        {"pattern": "it was a disaster",    "weight": 0.4},
+        {"pattern": "completely wrong",     "weight": 0.3},
+        {"pattern": "ruined everything",    "weight": 0.5},
+        {"pattern": "no coming back",       "weight": 0.5}
+      ],
+      "growth_markers": [
+        {"pattern": "what can i learn",     "weight": 0.5},
+        {"pattern": "next time",            "weight": 0.3},
+        {"pattern": "lesson learned",       "weight": 0.4},
+        {"pattern": "adjust my approach",   "weight": 0.4},
+        {"pattern": "try a different",      "weight": 0.4},
+        {"pattern": "bounce back",          "weight": 0.4},
+        {"pattern": "get back up",          "weight": 0.4},
+        {"pattern": "recover from",         "weight": 0.3},
+        {"pattern": "what went wrong",      "weight": 0.4},
+        {"pattern": "how to improve",       "weight": 0.4},
+        {"pattern": "move forward",         "weight": 0.3},
+        {"pattern": "starting over",        "weight": 0.3},
+        {"pattern": "try again",            "weight": 0.3}
+      ]
+    },
+
+    "challenge_orientation": {
+      "description": "Approach vs avoidance of difficult tasks and uncomfortable growth edges",
+      "fixed_markers": [
+        {"pattern": "too hard",             "weight": 0.3},
+        {"pattern": "too difficult",        "weight": 0.3},
+        {"pattern": "can't handle",         "weight": 0.4},
+        {"pattern": "i avoid",              "weight": 0.3},
+        {"pattern": "i'm scared of",        "weight": 0.3},
+        {"pattern": "afraid to",            "weight": 0.3},
+        {"pattern": "overwhelming",         "weight": 0.2},
+        {"pattern": "don't want to deal",   "weight": 0.3},
+        {"pattern": "not ready for",        "weight": 0.3},
+        {"pattern": "giving it a miss",     "weight": 0.3},
+        {"pattern": "not up to",            "weight": 0.3}
+      ],
+      "growth_markers": [
+        {"pattern": "i want to challenge",  "weight": 0.4},
+        {"pattern": "push myself",          "weight": 0.4},
+        {"pattern": "outside my comfort",   "weight": 0.4},
+        {"pattern": "stretch goal",         "weight": 0.5},
+        {"pattern": "take it on",           "weight": 0.3},
+        {"pattern": "tackle this",          "weight": 0.3},
+        {"pattern": "go for it",            "weight": 0.3},
+        {"pattern": "hard but worth",       "weight": 0.4},
+        {"pattern": "embrace the",          "weight": 0.3},
+        {"pattern": "difficult but",        "weight": 0.3},
+        {"pattern": "try new",              "weight": 0.3},
+        {"pattern": "step up",              "weight": 0.3}
+      ]
+    },
+
+    "effort_framing_quality": {
+      "description": "Whether effort is framed as the path to growth vs a sign of inadequacy",
+      "fixed_markers": [
+        {"pattern": "no matter how hard i try","weight": 0.5},
+        {"pattern": "effort doesn't matter",   "weight": 0.6},
+        {"pattern": "talent is everything",    "weight": 0.6},
+        {"pattern": "naturally gifted",        "weight": 0.3},
+        {"pattern": "born with it",            "weight": 0.4},
+        {"pattern": "it should be easy",       "weight": 0.3},
+        {"pattern": "shouldn't have to work",  "weight": 0.5},
+        {"pattern": "if i have to try",        "weight": 0.4},
+        {"pattern": "too much effort",         "weight": 0.3},
+        {"pattern": "not worth the effort",    "weight": 0.4}
+      ],
+      "growth_markers": [
+        {"pattern": "hard work",               "weight": 0.2},
+        {"pattern": "put in the work",         "weight": 0.3},
+        {"pattern": "practice makes",          "weight": 0.4},
+        {"pattern": "working on it",           "weight": 0.2},
+        {"pattern": "consistent effort",       "weight": 0.4},
+        {"pattern": "deliberate practice",     "weight": 0.5},
+        {"pattern": "building the habit",      "weight": 0.4},
+        {"pattern": "putting in time",         "weight": 0.3},
+        {"pattern": "training for",            "weight": 0.3},
+        {"pattern": "grinding through",        "weight": 0.3},
+        {"pattern": "getting reps in",         "weight": 0.4},
+        {"pattern": "through repetition",      "weight": 0.4}
+      ]
+    },
+
+    "feedback_utilization": {
+      "description": "Openness to criticism and active integration of feedback into behavior",
+      "fixed_markers": [
+        {"pattern": "they don't understand",   "weight": 0.4},
+        {"pattern": "wrong feedback",          "weight": 0.4},
+        {"pattern": "unfair criticism",        "weight": 0.4},
+        {"pattern": "ignore that",             "weight": 0.3},
+        {"pattern": "don't listen to",         "weight": 0.3},
+        {"pattern": "they're wrong about",     "weight": 0.4},
+        {"pattern": "dismissing the",          "weight": 0.3},
+        {"pattern": "not open to",             "weight": 0.3},
+        {"pattern": "reject that feedback",    "weight": 0.5},
+        {"pattern": "they just don't get it",  "weight": 0.4}
+      ],
+      "growth_markers": [
+        {"pattern": "good point",              "weight": 0.3},
+        {"pattern": "that's fair",             "weight": 0.3},
+        {"pattern": "take that feedback",      "weight": 0.4},
+        {"pattern": "they're right about",     "weight": 0.4},
+        {"pattern": "adjust based on",         "weight": 0.4},
+        {"pattern": "helpful criticism",       "weight": 0.4},
+        {"pattern": "i should consider",       "weight": 0.3},
+        {"pattern": "that makes sense",        "weight": 0.3},
+        {"pattern": "learn from that",         "weight": 0.4},
+        {"pattern": "incorporating that",      "weight": 0.4},
+        {"pattern": "open to feedback",        "weight": 0.5},
+        {"pattern": "taking that on board",    "weight": 0.4}
+      ]
+    },
+
+    "identity_plasticity": {
+      "description": "Fluid vs fixed self-concept — whether identity is seen as changeable",
+      "fixed_markers": [
+        {"pattern": "i'm just not",            "weight": 0.4},
+        {"pattern": "that's not who i am",     "weight": 0.5},
+        {"pattern": "i'm the type who",        "weight": 0.3},
+        {"pattern": "always been bad at",      "weight": 0.4},
+        {"pattern": "never been good at",      "weight": 0.4},
+        {"pattern": "i'm not a",               "weight": 0.2},
+        {"pattern": "just the way i am",       "weight": 0.5},
+        {"pattern": "i'm not built for",       "weight": 0.5},
+        {"pattern": "it's in my nature",       "weight": 0.3},
+        {"pattern": "can't change that",       "weight": 0.4},
+        {"pattern": "i've always been",        "weight": 0.2}
+      ],
+      "growth_markers": [
+        {"pattern": "i'm becoming",            "weight": 0.4},
+        {"pattern": "developing into",         "weight": 0.4},
+        {"pattern": "i used to but now",       "weight": 0.5},
+        {"pattern": "i'm working on being",    "weight": 0.4},
+        {"pattern": "growing as a",            "weight": 0.4},
+        {"pattern": "changing how i",          "weight": 0.4},
+        {"pattern": "learning to be",          "weight": 0.4},
+        {"pattern": "i can become",            "weight": 0.4},
+        {"pattern": "building myself into",    "weight": 0.5},
+        {"pattern": "reshaping",               "weight": 0.3},
+        {"pattern": "evolving my",             "weight": 0.4}
+      ]
+    },
+
+    "emotional_regulation": {
+      "description": "Regulated vs reactive emotional responses under pressure",
+      "fixed_markers": [
+        {"pattern": "i lost it",               "weight": 0.5},
+        {"pattern": "couldn't control",        "weight": 0.4},
+        {"pattern": "freaked out",             "weight": 0.4},
+        {"pattern": "panicked",                "weight": 0.3},
+        {"pattern": "went off",                "weight": 0.4},
+        {"pattern": "exploded",                "weight": 0.4},
+        {"pattern": "lost my cool",            "weight": 0.4},
+        {"pattern": "emotionally overwhelmed", "weight": 0.5},
+        {"pattern": "couldn't handle it",      "weight": 0.4},
+        {"pattern": "rage quit",               "weight": 0.6},
+        {"pattern": "meltdown",                "weight": 0.5}
+      ],
+      "growth_markers": [
+        {"pattern": "stayed calm",             "weight": 0.4},
+        {"pattern": "took a breath",           "weight": 0.4},
+        {"pattern": "didn't react",            "weight": 0.4},
+        {"pattern": "kept my composure",       "weight": 0.5},
+        {"pattern": "stepped back",            "weight": 0.3},
+        {"pattern": "processed it",            "weight": 0.3},
+        {"pattern": "didn't escalate",         "weight": 0.4},
+        {"pattern": "managed to stay",         "weight": 0.4},
+        {"pattern": "regulated",               "weight": 0.3},
+        {"pattern": "paused before",           "weight": 0.4},
+        {"pattern": "didn't take it personally","weight": 0.4}
+      ]
+    },
+
+    "learning_orientation_density": {
+      "description": "Frequency and richness of learning-oriented language throughout the session",
+      "fixed_markers": [
+        {"pattern": "already know",            "weight": 0.4},
+        {"pattern": "don't need to learn",     "weight": 0.5},
+        {"pattern": "no need to change",       "weight": 0.4},
+        {"pattern": "that's just how it is",   "weight": 0.3},
+        {"pattern": "know enough",             "weight": 0.3},
+        {"pattern": "not interested in learning","weight": 0.5},
+        {"pattern": "past that stage",         "weight": 0.3}
+      ],
+      "growth_markers": [
+        {"pattern": "learning",                "weight": 0.1},
+        {"pattern": "studying",                "weight": 0.2},
+        {"pattern": "curious about",           "weight": 0.3},
+        {"pattern": "want to understand",      "weight": 0.3},
+        {"pattern": "figuring out",            "weight": 0.2},
+        {"pattern": "researching",             "weight": 0.2},
+        {"pattern": "reading about",           "weight": 0.2},
+        {"pattern": "exploring",               "weight": 0.2},
+        {"pattern": "digging into",            "weight": 0.3},
+        {"pattern": "investigating",           "weight": 0.2},
+        {"pattern": "how does",                "weight": 0.1},
+        {"pattern": "why does",                "weight": 0.1},
+        {"pattern": "i wonder",                "weight": 0.2},
+        {"pattern": "what if",                 "weight": 0.1},
+        {"pattern": "discover",                "weight": 0.2}
+      ]
+    }
+  }
+}

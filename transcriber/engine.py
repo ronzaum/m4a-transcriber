@@ -9,7 +9,7 @@ import os
 import re
 import ssl
 from pathlib import Path
-from typing import Tuple, Optional
+from typing import Callable, Optional, Tuple
 
 import whisperx
 from whisperx.diarize import DiarizationPipeline
@@ -122,11 +122,17 @@ def _extract_audio_duration(audio_path: str) -> float:
     return 0.0
 
 
+def get_audio_duration(audio_path: str) -> float:
+    """Public wrapper — lets app.py extract duration before spawning the transcription thread."""
+    return _extract_audio_duration(audio_path)
+
+
 def transcribe(
     audio_path: str,
     hf_token: str,
     language: Optional[str] = None,
     model: Optional[str] = None,
+    progress_callback: Optional[Callable[[str, float], None]] = None,
 ) -> Tuple[str, float]:
     """
     Transcribe m4a file with speaker diarization.
@@ -137,6 +143,9 @@ def transcribe(
         language: Language code ("en", "he", "mixed") or None for auto-detect.
                   "mixed" enables per-segment language detection and alignment.
         model: Whisper model size ("base", "medium", "large-v2"). base=fast, large-v2=accurate.
+        progress_callback: Optional callable(stage: str, pct: float) fired at each pipeline
+                           stage. Called from the background thread — callers must route UI
+                           updates through their event loop (e.g. Tkinter's root.after()).
 
     Returns:
         Tuple of (transcript_text, audio_duration_seconds).
@@ -147,6 +156,11 @@ def transcribe(
         ValueError: Invalid file or missing token.
         RuntimeError: Authentication or model access error.
     """
+    def _cb(stage: str, pct: float) -> None:
+        """Fire the progress callback if one was provided."""
+        if progress_callback:
+            progress_callback(stage, pct)
+
     _validate_m4a(audio_path)
     if not hf_token or not hf_token.strip():
         raise ValueError(
@@ -156,7 +170,8 @@ def transcribe(
             "3. Set it: export HF_TOKEN=your_token_here"
         )
     
-    # Extract audio duration before processing
+    # Stage 1: load audio + extract duration
+    _cb("Loading audio…", 0.05)
     audio_duration = _extract_audio_duration(audio_path)
 
     # Model selection: base (fast), medium, large-v2 (accurate)
@@ -166,15 +181,20 @@ def transcribe(
     # "mixed" or None -> use None for auto-detect, otherwise use specified language
     transcribe_lang = None if (language == "mixed" or language is None) else language
 
-    # 1. Load model and transcribe
+    # Stage 2: load model + transcribe
+    _cb("Loading model…", 0.08)
     whisper_model = whisperx.load_model(model_name, DEVICE, compute_type=COMPUTE_TYPE)
     audio = whisperx.load_audio(audio_path)
+    _cb("Transcribing…", 0.15)
     result = whisper_model.transcribe(audio, batch_size=BATCH_SIZE, language=transcribe_lang)
     
     # Get detected language from result if auto-detected
     detected_lang = result.get("language", "en")
     
-    # 2. Align - handle single language or mixed mode
+    # Stage 3: align
+    _cb("Aligning…", 0.50)
+
+    # Align - handle single language or mixed mode
     if language == "mixed":
         # Mixed mode: detect language per segment and align separately
         segments = result.get("segments", [])
@@ -222,7 +242,8 @@ def transcribe(
             # but continue with transcription
             pass
 
-    # 3. Diarize
+    # Stage 4: diarize
+    _cb("Identifying speakers…", 0.65)
     try:
         diarize_model = DiarizationPipeline(token=hf_token, device=DEVICE)
         diarize_segments = diarize_model(audio)
@@ -242,7 +263,7 @@ def transcribe(
 
     segments = result.get("segments", [])
     if not segments:
-        return ""
+        return ("", audio_duration)
 
     # 4. Merge consecutive segments by speaker; format as "Speaker N: text"
     lines: list[str] = []
@@ -268,8 +289,10 @@ def transcribe(
         lines.append(f"{prev_speaker}: {' '.join(current_texts)}")
 
     raw_output = "\n\n".join(lines)
-    
-    # Apply cleaning rules (pass detected language for language-aware cleaning)
+
+    # Stage 5: clean
+    _cb("Cleaning…", 0.90)
     cleaned_output = clean_transcript(raw_output, language=language)
-    
+
+    _cb("Done", 1.0)
     return cleaned_output, audio_duration

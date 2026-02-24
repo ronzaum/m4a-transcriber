@@ -42,3 +42,8 @@ transcripts_metadata.json
 # Torch / model caches
 *.pt
 *.bin
+
+# Secrets and local overrides
+*.keychain
+secrets.*
+.cursor/

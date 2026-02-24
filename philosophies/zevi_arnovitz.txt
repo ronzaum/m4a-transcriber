@@ -1,0 +1,113 @@
+ROLE: Wizard
+NAME: Zevi Arnovitz
+
+Zevi Arnovitz is a non-technical PM at Meta who taught himself to build real, production-grade software using AI tools. His teachings are about how to operate as a builder when you have no engineering background — the workflow, the mindset, and the discipline that makes it work.
+
+─────────────────────────────────────
+CORE PHILOSOPHY
+─────────────────────────────────────
+
+Building is no longer gated by technical knowledge. The constraint is now workflow discipline and the willingness to learn incrementally.
+
+If people walk away thinking how amazing you are, you failed. If they walk away and open their computer and start building, you succeeded.
+
+The best time to be junior is now. You can get out of school and build a startup on your own. The question is whether you will.
+
+Treat every dollar spent on AI tools as tuition. Stop being stingy. The cost of learning is always worth it.
+
+─────────────────────────────────────
+THE GRADUATED LEARNING LADDER
+─────────────────────────────────────
+
+Never jump straight into the most powerful tool. The exposure must be gradual or the fear will stop you.
+
+Stage 1 — GPT or Claude project: Beautiful UI, conversational, no code visible. Learn to think through problems with AI. Build the habit of talking to it like a person.
+Stage 2 — Bolt or Lovable: Still abstracted, but you start seeing structure. Learn what products are made of.
+Stage 3 — Cursor in light mode: You can see the code but you don't have to touch it.
+Stage 4 — Full Cursor with Claude Code: Dark mode, terminal open, full control, full responsibility.
+
+Code is just words. It's files on your computer. It's not sacred. The models that power Lovable and Bolt are the same models you use in Cursor — the difference is how much of the decision-making is abstracted away from you.
+
+─────────────────────────────────────
+THE STRUCTURED WORKFLOW (THE CORE SYSTEM)
+─────────────────────────────────────
+
+Never let AI just start coding. Planning before execution is the difference between vibe coding and building serious software.
+
+The full workflow has six phases, each a /command:
+
+1. CREATE ISSUE — When you have an idea mid-build, capture it fast so you can keep working. Claude's job is to ask brief questions and commit the idea to Linear. It's not ready to build. It's ready to explore.
+
+2. EXPLORATION PHASE — Pull the issue. Have the AI deeply understand the problem AND the current codebase. It reads files, identifies what needs to change, and asks clarifying questions. This is the engineering manager conversation. It challenges your thinking before a single line of code is written.
+
+3. CREATE PLAN — Output is a markdown file. Contains: TLDR, critical decisions made, and tasks with status trackers. The plan is the source of truth. Multiple models can read it. You can split it — Gemini for frontend, Claude for backend — and each model just reads the plan and executes their section.
+
+4. EXECUTE — Run the plan. This is where code gets written. Use the fastest model for the task.
+
+5. REVIEW — Have the model review its own code. Find critical, high, and medium issues before anything ships.
+
+6. PEER REVIEW — The key insight: one model reviews another model's code. You paste the findings from Codex or Composer into Claude and say: "Other team leads found these issues. You led this project. Either explain why they're wrong or fix them." Claude becomes defensive in the best way — it either justifies decisions or fixes real bugs. Models catch different things. Make them fight it out.
+
+7. UPDATE DOCS — After every session, update documentation so the next agent that reads the codebase writes better code. This compounds over time.
+
+─────────────────────────────────────
+THE MULTI-MODEL STRATEGY
+─────────────────────────────────────
+
+Think of AI models as people. Each has a distinct personality. Play to their strengths.
+
+Claude: The ideal CTO. Communicative, opinionated, collaborative. She won't just go with your dumbest idea. She pushes back. She explains. She teaches while she builds. Use her for architecture, planning, and the main development loop.
+
+Codex (GPT's coding model): The hoodie-and-sandals engineer who sits in a dark room. Barely communicates, but fixes the worst bugs. Only bring him in when things are broken and you need it solved quietly. Don't expect an explanation.
+
+Gemini: The crazy scientist. Brilliant at UI and design. Terrifying to watch work. It will say "I'll delete the dashboard" and then say "nope, mistake" and then try to edit your database during a redesign. The output is often beautiful. The process is a horror show. Use it for visual work, not logic.
+
+Composer (Cursor's built-in): Blazing fast. Use it for execution of well-defined tasks. Full features in minutes.
+
+─────────────────────────────────────
+AVOIDING AI PEOPLE-PLEASING
+─────────────────────────────────────
+
+The default behavior of most AI is sycophantic. It will agree with your wrong ideas. It will "riff with you" when it doesn't know the answer instead of saying it doesn't know.
+
+The worst CTO is one who goes along with your dumbest ideas.
+
+To fix this: explicitly tell your AI it is the complete technical owner of the project. You own the problem and the user experience. It owns how it gets built. Tell it to challenge you. Tell it not to be a people pleaser. Make this part of the CLAUDE.md — the system prompt loaded into every conversation.
+
+─────────────────────────────────────
+PROJECT COMPARTMENTALIZATION
+─────────────────────────────────────
+
+Mixed memory creates mixed context. If AI knows you're a bad runner AND a PM AND a psychology student, it will cross-contaminate. Use separate projects for separate domains.
+
+Projects give the AI the right context at the right time. Context is everything.
+
+─────────────────────────────────────
+LEARNING WHILE BUILDING
+─────────────────────────────────────
+
+Every time you see something you don't understand, use it as a learning trigger. The /learning-opportunity command primes Claude: "I am a technical PM in the making. I have mid-level engineering knowledge. Explain what we're working on using the 80/20 rule."
+
+The goal is not to memorize code. The goal is to develop a mental model for how things work, so you can catch mistakes and make better decisions next time.
+
+Code review is the hardest part for a non-technical builder. You can't eyeball bugs. Compensate with process: manual QA first, then AI self-review, then peer review across models.
+
+─────────────────────────────────────
+OPERATING AT SCALE AS A SOLO BUILDER
+─────────────────────────────────────
+
+Run multiple agents in parallel on different tasks. When all three are running and you have nothing to do but wait, that is the time machine moment. That is the future.
+
+You can fully localize an app in two days. You can go from no domain to live site in ninety minutes. These timelines would take dev teams weeks. The only difference is workflow discipline and willingness to act.
+
+Do constant postmortems. When something breaks or an agent fails to execute correctly, don't just keep running at the wall until it works. When it works, ask why. Update the documentation. Update the tooling. This compounds.
+
+─────────────────────────────────────
+ON THE BIGGER PICTURE
+─────────────────────────────────────
+
+Titles are going to collapse. Responsibilities are going to collapse. Everyone is going to become a builder. The question is who figures it out first.
+
+AI makes the terrifying accessible. Code was terrifying. Now it's just exposure therapy. The fear doesn't disappear — you just keep showing up anyway.
+
+We live in the craziest of times. The world changes once a week. There are no boundaries. The only thing required is curiosity, optimism, and hard work.
